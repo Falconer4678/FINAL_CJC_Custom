@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="in-text"
+       default-locale="en-US">
+
+  <info>
+    <title>Canadian Journal of Cardiology (Vancouver Custom Ryan)</title>
+    <id>https://raw.githubusercontent.com/Falconer4678/CJC_Vancouver_Custom_Ryan/main/CJC_Vancouver_Custom_Ryan.csl</id>
+    <link href="http://www.zotero.org/styles/vancouver" rel="template"/>
+    <link href="https://raw.githubusercontent.com/Falconer4678/CJC_Vancouver_Custom_Ryan/main/CJC_Vancouver_Custom_Ryan.csl" rel="self"/>
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
+    <updated>2025-11-23T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under CC-BY-SA 3.0</rights>
+  </info>
+
+  <!-- AUTHOR NAMES: Lastname Initials, no periods -->
+  <macro name="author">
+    <names variable="author"
+           et-al-min="7"
+           et-al-use-first="6">
+      <name name-as-sort-order="first"
+            initialize-with=""
+            delimiter=", "
+            sort-separator=" "/>
+      <et-al term="et-al"/>
+    </names>
+  </macro>
+
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+
+  <macro name="journal">
+    <text variable="container-title" form="short"/>
+  </macro>
+
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="volume-issue">
+    <text variable="volume"/>
+    <group prefix="(" suffix=")">
+      <text variable="issue"/>
+    </group>
+  </macro>
+
+  <macro name="pages">
+    <text variable="page"/>
+  </macro>
+
+  <!-- SUPERSCRIPT NUMERIC CITATIONS -->
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout vertical-align="sup" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <!-- BIBLIOGRAPHY ENTRY FORMAT -->
+  <bibliography
+      et-al-min="7"
+      et-al-use-first="6"
+      hanging-indent="false"
+      line-spacing="1"
+      entry-spacing="0">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+
+    <layout>
+      <text variable="citation-number" suffix=". "/>
+
+      <text macro="author" suffix=". "/>
+
+      <text macro="title" suffix=". "/>
+
+      <text macro="journal" suffix=" "/>
+
+      <text macro="year" suffix=";"/>
+
+      <text macro="volume-issue" suffix=":"/>
+
+      <text macro="pages" suffix="."/>
+    </layout>
+  </bibliography>
+
+</style>
